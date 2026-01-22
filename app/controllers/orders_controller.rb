@@ -1,5 +1,5 @@
 class OrdersController < ApplicationController
-  before_action :set_order, only: %i[ show edit update destroy ]
+  before_action :set_order, only: %i[ show edit update destroy toggle_status]
 
   # GET /orders or /orders.json
   def index
@@ -10,7 +10,18 @@ class OrdersController < ApplicationController
               else
                 Order.all
               end
-    end
+  end
+
+  def toggle_status
+    next_status =
+      case @order.status
+      when "pending" then "paid"
+      when "paid" then "shipped"
+      else "pending"
+      end
+    @order.update!(status: next_status)
+    redirect_to orders_path, notice: "Order status changed to #{@order.status}"
+  end
 
   # GET /orders/1 or /orders/1.json
   def show
@@ -64,13 +75,14 @@ class OrdersController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_order
-      @order = Order.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def order_params
-      params.expect(order: [ :user_name, :total_price, :status ])
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_order
+    @order = Order.find(params.expect(:id))
+  end
+
+  # Only allow a list of trusted parameters through.
+  def order_params
+    params.expect(order: [:user_name, :total_price, :status])
+  end
 end
