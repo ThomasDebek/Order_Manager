@@ -7,3 +7,13 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+require 'faker'
+
+Order.destroy_all
+p "Created Orders"
+
+10.times do
+  Order.create!(user_name: Faker::Name.name, total_price: rand(1000), status: "pending")
+
+
+end
