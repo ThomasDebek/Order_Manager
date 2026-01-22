@@ -1,26 +1,92 @@
-<h1 class="text-3xl font-bold mb-6 text-gray-900">Order Manager</h1>
+<div class="max-w-7xl mx-auto px-4 py-8">
 
-<!-- FILTERS -->
-<div class="mb-6 flex gap-4">
-  <%= link_to "All", orders_path, class: "px-4 py-2 bg-gray-200 rounded hover:bg-gray-300" %>
-  <%= link_to "Pending", orders_path(filter: "pending"), class: "px-4 py-2 bg-yellow-200 rounded hover:bg-yellow-300" %>
-  <%= link_to "Paid", orders_path(filter: "paid"), class: "px-4 py-2 bg-green-200 rounded hover:bg-green-300" %>
-  <%= link_to "Shipped last week", orders_path(filter: "shipped_last_week"), class: "px-4 py-2 bg-blue-200 rounded hover:bg-blue-300" %>
-</div>
+  <!-- HEADER -->
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 tracking-tight">
+      Order Manager
+    </h1>
 
-<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-  <% @orders.each do |order| %>
-    <div class="p-4 bg-white rounded shadow">
-      <h3 class="font-semibold text-lg"><%= order.user_name %></h3>
-      <p>Total: $<%= order.total_price %></p>
-      <p>Status: <%= order.status %></p>
-      <div class="mt-2 flex gap-2">
-        <%= link_to "Show", order, class: "text-blue-600 hover:underline" %>
-        <%= link_to "Edit", edit_order_path(order), class: "text-indigo-600 hover:underline" %>
-        <%= button_to "Delete", order, method: :delete, data: { confirm: "Are you sure?" }, class: "text-red-500 hover:underline" %>
+    <%= link_to "New Order",
+                new_order_path,
+                class: "inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-700 transition"
+    %>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="mb-8 flex flex-wrap gap-3">
+    <%= link_to "All", orders_path,
+                class: "rounded-full bg-gray-100 px-5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 transition"
+    %>
+
+    <%= link_to "Pending", orders_path(filter: "pending"),
+                class: "rounded-full bg-yellow-100 px-5 py-2 text-sm font-medium text-yellow-800 hover:bg-yellow-200 transition"
+    %>
+
+    <%= link_to "Paid", orders_path(filter: "paid"),
+                class: "rounded-full bg-green-100 px-5 py-2 text-sm font-medium text-green-800 hover:bg-green-200 transition"
+    %>
+
+    <%= link_to "Shipped last week", orders_path(filter: "shipped_last_week"),
+                class: "rounded-full bg-blue-100 px-5 py-2 text-sm font-medium text-blue-800 hover:bg-blue-200 transition"
+    %>
+  </div>
+
+  <!-- ORDERS GRID -->
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <% @orders.each do |order| %>
+      <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200 hover:shadow-md transition">
+
+        <!-- NAME + STATUS -->
+        <div class="flex items-start justify-between mb-3">
+          <h3 class="text-lg font-semibold text-gray-900">
+            <%= order.user_name %>
+          </h3>
+
+          <span class="
+            inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold
+            <%= case order.status
+                when 'pending' then 'bg-yellow-100 text-yellow-800'
+                when 'paid' then 'bg-green-100 text-green-800'
+                when 'shipped' then 'bg-blue-100 text-blue-800'
+                end %>
+          ">
+            <%= order.status.capitalize %>
+          </span>
+        </div>
+
+        <!-- DETAILS -->
+        <p class="text-sm text-gray-600 mb-1">
+          Total:
+          <span class="font-medium text-gray-900">
+            $<%= order.total_price %>
+          </span>
+        </p>
+
+        <p class="text-xs text-gray-400 mb-4">
+          Created <%= time_ago_in_words(order.created_at) %> ago
+        </p>
+
+        <!-- ACTIONS -->
+        <div class="flex items-center gap-3 text-sm font-medium">
+          <%= link_to "Show",
+                      order,
+                      class: "text-blue-600 hover:text-blue-800 transition"
+          %>
+
+          <%= link_to "Edit",
+                      edit_order_path(order),
+                      class: "text-indigo-600 hover:text-indigo-800 transition"
+          %>
+
+          <%= button_to "Delete",
+                        order,
+                        method: :delete,
+                        data: { confirm: "Are you sure?" },
+                        class: "text-red-600 hover:text-red-800 transition bg-transparent p-0"
+          %>
+        </div>
+
       </div>
-    </div>
-  <% end %>
+    <% end %>
+  </div>
 </div>
-
-<%= link_to "New Order", new_order_path, class: "mt-6 inline-block px-6 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700" %>
