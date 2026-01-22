@@ -3,8 +3,14 @@ class OrdersController < ApplicationController
 
   # GET /orders or /orders.json
   def index
-    @orders = Order.all
-  end
+    @orders = case params[:filter]
+              when "paid" then Order.paid
+              when "pending" then Order.pending
+              when "shipped_last_week" then Order.shipped_last_week
+              else
+                Order.all
+              end
+    end 
 
   # GET /orders/1 or /orders/1.json
   def show

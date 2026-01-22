@@ -1,24 +1,9 @@
-# README
+Cel:
+•	Stwórz scope do pobierania tylko opłaconych zamówień (paid)
+•	Scope do zamówień nieopłaconych (pending)
+•	Scope do zamówień wysłanych w ciągu ostatniego tygodnia
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
 
-Things you may want to cover:
-
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+scope :paid, -> { where(status: 'paid') }
+scope :pending, -> { where(status: 'pending') }
+scope :shipped_last_week, -> { where(status: 'shipped').where('created_at >= ?', 1.week.ago) }
