@@ -10,7 +10,7 @@ class OrdersController < ApplicationController
               else
                 Order.all
               end
-    end 
+    end
 
   # GET /orders/1 or /orders/1.json
   def show
